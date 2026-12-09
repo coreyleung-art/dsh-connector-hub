@@ -1,0 +1,15 @@
+{
+  "name": "@local/connector-hub-mcp-pack",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Connector Hub 市场扫描 P0 候选的 MCP 行打包：全部以 disabled 行装载，配置好凭据后再逐条启用。",
+  "files": [
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

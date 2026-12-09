@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "title": "中枢 · 专家 / 技能 / 连接器",
+    "description": "三库中枢：查看 Agent 专家预设、已注册技能、MCP 服务器与 GitHub/Gitee/Tailscale/Dropbox 账号；凭据会在本机加密文件里直接配置，未配置时给出可读中文提示。"
+  },
+  "nav": {
+    "title": "中枢"
+  },
+  "panel": {
+    "title": "中枢",
+    "subtitle": "专家角色 · 技能 · 连接器，一个入口看全"
+  }
+}

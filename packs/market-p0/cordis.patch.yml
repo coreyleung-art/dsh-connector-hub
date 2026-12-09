@@ -1,0 +1,101 @@
+# Connector Hub · 市场扫描 P0 的 MCP 行（全部默认停用）
+#
+# 这些行以 disabled 装载：Register 了插件行但不会启动子进程，不占启动时间、不产生连接错误。
+# 配置好凭据后，逐条把 disabled 改为 false（或在插件管理器里启用对应行）。
+#
+# 凭据来源：DSH Host 进程的环境变量（可写进 %DSH_HOME%\.env，或系统环境变量），
+# 例如 NOTION_TOKEN、FIRECRAWL_API_KEY、YUQUE_TOKEN、DINGTALK_APP_KEY、DINGTALK_APP_SECRET、
+# MASTERGO_TOKEN、SENTRY_ACCESS_TOKEN、LINEAR_ACCESS_TOKEN。
+# 参数/环境变量名以各家官方 README 为准（本文件只做占位，不臆造默认值）。
+- insert:
+    - id: mcp-notion
+      name: '@deepseek-ai/dsh-mcp-client'
+      disabled: true
+      config:
+        serverName: notion
+        transport: stdio
+        command: npx
+        args: ['-y', '@notionhq/notion-mcp-server']
+        env:
+          NOTION_TOKEN: !!js 'process.env.NOTION_TOKEN || ""'
+        failOnStartupError: false
+        toolCallTimeoutMs: 60000
+
+    - id: mcp-firecrawl
+      name: '@deepseek-ai/dsh-mcp-client'
+      disabled: true
+      config:
+        serverName: firecrawl
+        transport: stdio
+        command: npx
+        args: ['-y', 'firecrawl-mcp']
+        env:
+          FIRECRAWL_API_KEY: !!js 'process.env.FIRECRAWL_API_KEY || ""'
+        failOnStartupError: false
+        toolCallTimeoutMs: 60000
+
+    - id: mcp-yuque
+      name: '@deepseek-ai/dsh-mcp-client'
+      disabled: true
+      config:
+        serverName: yuque
+        transport: stdio
+        command: npx
+        args: ['-y', 'yuque-mcp']
+        env:
+          YUQUE_TOKEN: !!js 'process.env.YUQUE_TOKEN || ""'
+        failOnStartupError: false
+        toolCallTimeoutMs: 60000
+
+    - id: mcp-dingtalk
+      name: '@deepseek-ai/dsh-mcp-client'
+      disabled: true
+      config:
+        serverName: dingtalk
+        transport: stdio
+        command: npx
+        args: ['-y', 'dingtalk-mcp']
+        env:
+          DINGTALK_APP_KEY: !!js 'process.env.DINGTALK_APP_KEY || ""'
+          DINGTALK_APP_SECRET: !!js 'process.env.DINGTALK_APP_SECRET || ""'
+        failOnStartupError: false
+        toolCallTimeoutMs: 60000
+
+    - id: mcp-mastergo
+      name: '@deepseek-ai/dsh-mcp-client'
+      disabled: true
+      config:
+        serverName: mastergo
+        transport: stdio
+        command: npx
+        args: ['-y', '@mastergo/magic-mcp']
+        env:
+          MASTERGO_TOKEN: !!js 'process.env.MASTERGO_TOKEN || ""'
+        failOnStartupError: false
+        toolCallTimeoutMs: 60000
+
+    - id: mcp-sentry
+      name: '@deepseek-ai/dsh-mcp-client'
+      disabled: true
+      config:
+        serverName: sentry
+        transport: stdio
+        command: npx
+        args: ['-y', '@sentry/mcp-server']
+        env:
+          SENTRY_ACCESS_TOKEN: !!js 'process.env.SENTRY_ACCESS_TOKEN || ""'
+        failOnStartupError: false
+        toolCallTimeoutMs: 60000
+
+    # Linear 是官方托管 MCP：OAuth 换到的 access token 以 Authorization header 传入。
+    - id: mcp-linear
+      name: '@deepseek-ai/dsh-mcp-client'
+      disabled: true
+      config:
+        serverName: linear
+        transport: streamable-http
+        url: 'https://mcp.linear.app/mcp'
+        headers:
+          Authorization: !!js '`Bearer ${process.env.LINEAR_ACCESS_TOKEN || ""}`'
+        failOnStartupError: false
+        toolCallTimeoutMs: 60000

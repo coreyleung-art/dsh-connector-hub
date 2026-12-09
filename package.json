@@ -1,0 +1,72 @@
+{
+  "name": "dsh-connector-hub",
+  "version": "6.45.0",
+  "type": "module",
+  "description": "三库中枢（专家角色 · 技能 · 连接器）：聚合 Agent 预设、已注册技能、SaaS/MCP 连接器，探测飞书/企微 CLI、推荐 MCP 服务器，并内置创建应用 / 授权页快速跳转；同一份 provider 实现同时提供 connector_* 工具与 stdio MCP server。",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "lib",
+    "bin",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "experts"
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.1-rc.5 <0.3.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-theme"
+      ]
+    }
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "coreyleung"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "connector",
+    "mcp",
+    "feishu",
+    "wecom",
+    "skill"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coreyleung-art/dsh-connector-hub.git"
+  },
+  "homepage": "https://github.com/coreyleung-art/dsh-connector-hub#readme",
+  "bugs": {
+    "url": "https://github.com/coreyleung-art/dsh-connector-hub/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

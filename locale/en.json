@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "title": "Hub · Experts / Skills / Connectors",
+    "description": "One hub for Agent expert presets, registered skills, MCP servers, and GitHub/Gitee/Tailscale/Dropbox accounts; credentials are configured locally and missing tokens report readable status."
+  },
+  "nav": {
+    "title": "Hub"
+  },
+  "panel": {
+    "title": "Hub",
+    "subtitle": "Experts, skills, and connectors in one place"
+  }
+}
