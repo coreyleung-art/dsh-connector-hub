@@ -225,19 +225,6 @@ export async function executeWithCredential(entry, secrets, broker, input, toolC
   const callCtx = Object.assign({}, toolCtx || {}, { secrets: callSecrets })
   function callHandler() { return entry.handler(input, callCtx) }
   let prompted = 0
-  if (spec !== null && spec.credentialMode === 'ephemeral') {
-    prompted = 1
-    try {
-      const token = await obtainGithubCredential(spec, broker, callSecrets)
-      if (token !== '') callSecrets[key] = token
-    } catch (credentialError) {
-      return {
-        ok: false,
-        error: String(credentialError && credentialError.message ? credentialError.message : '凭据输入失败'),
-        code: String(credentialError && credentialError.code ? credentialError.code : 'CREDENTIAL_ERROR'),
-      }
-    }
-  }
   for (;;) {
     try {
       const value = await callHandler()
