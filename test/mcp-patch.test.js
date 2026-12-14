@@ -60,7 +60,7 @@ test('Flowerclaw：生成代理 patch，不写明文 Key', () => {
   assert.equal(patch.ok, true)
   assert.match(patch.patch, /remote-mcp-proxy\.js/)
   assert.match(patch.patch, /FLOWERCLAW_MCP_KEY/)
-  assert.match(patch.patch, /flowerclaw\.meetfunbp\.com/)
+  assert.match(patch.patch, /flowerclaw\.example\.com/)
   assert.equal(patch.patch.includes('k-secret'), false)
 })
 
