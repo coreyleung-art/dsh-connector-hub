@@ -5,7 +5,7 @@
  * 并用 Hub 凭据文件里的 FLOWERCLAW_MCP_KEY 作为 X-MCP-Key（不写进 patch）。
  *
  * 用法：
- *   node remote-mcp-proxy.js --url https://flowerclaw.meetfunbp.com/mcp --key-env FLOWERCLAW_MCP_KEY
+ *   node remote-mcp-proxy.js --url https://flowerclaw.example.com/mcp --key-env FLOWERCLAW_MCP_KEY
  *   node remote-mcp-proxy.js --url ... --check   # 只做 initialize/tools/list 自检
  */
 import readline from 'node:readline'
@@ -53,7 +53,7 @@ function rpcError(message, id) {
 
 async function main() {
   const argv = process.argv.slice(2)
-  const url = argValue(argv, '--url', 'https://flowerclaw.meetfunbp.com/mcp')
+  const url = argValue(argv, '--url', 'https://flowerclaw.example.com/mcp')
   const keyEnv = argValue(argv, '--key-env', 'FLOWERCLAW_MCP_KEY')
   const key = readKey(keyEnv)
   if (key === '') {

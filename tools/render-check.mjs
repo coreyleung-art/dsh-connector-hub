@@ -13,7 +13,7 @@ import { officeCatalog, buildPortableSchema } from '../lib/office-catalog.js'
 
 const root = new URL('../', import.meta.url)
 const depsDir = process.env.DSH_RENDER_DEPS
-  || 'C:/Users/LENOVO/Documents/deepseek-harness/default-workspace/connector-hub/tools/preview-deps'
+  || 'C:/Users/YOUR_USERNAME/Documents/deepseek-harness/default-workspace/connector-hub/tools/preview-deps'
 const requireDeps = createRequire('file:///' + depsDir.replace(/\\/g, '/') + '/package.json')
 const React = requireDeps('react')
 const { renderToStaticMarkup } = requireDeps('react-dom/server')

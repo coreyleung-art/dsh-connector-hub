@@ -12,7 +12,7 @@ import { officeCatalog, buildPortableSchema } from '../lib/office-catalog.js'
 const root = new URL('../', import.meta.url)
 const outDir = new URL('./preview/', import.meta.url)
 const depsDir = process.env.DSH_RENDER_DEPS
-  || 'C:/Users/LENOVO/Documents/deepseek-harness/default-workspace/connector-hub/tools/preview-deps'
+  || 'C:/Users/YOUR_USERNAME/Documents/deepseek-harness/default-workspace/connector-hub/tools/preview-deps'
 const requireDeps = createRequire('file:///' + depsDir.replace(/\\/g, '/') + '/package.json')
 const React = requireDeps('react')
 const { renderToStaticMarkup } = requireDeps('react-dom/server')
@@ -72,7 +72,7 @@ const previewData = {
   status: {
     ok: true,
     generated_at: now,
-    config_path: 'C:\\Users\\LENOVO\\.connector-hub\\credentials.json',
+    config_path: 'C:\\Users\\YOUR_USERNAME\\.connector-hub\\credentials.json',
     providers: [
       provider('github', 'GitHub', true, 'token', '已配置 GITHUB_TOKEN，额度 5000/h', ['GITHUB_TOKEN'], 5),
       provider('gitee', 'Gitee', false, 'unconfigured', '缺少 GITEE_TOKEN', ['GITEE_TOKEN'], 4),
@@ -114,7 +114,7 @@ const previewData = {
   skills: { ok: true, items: Array.from({ length: 12 }).map((_, i) => ({
     name: i < 5 ? 'lark-' + ['im', 'doc', 'base', 'calendar', 'mail'][i % 5] : 'wecomcli-' + ['message', 'doc', 'sheet', 'todo', 'contact', 'meeting', 'disk'][i % 7],
     description: i < 5 ? '飞书业务能力：' + ['消息', '文档', '多维表格', '日历', '邮箱'][i % 5] : '企业微信业务能力',
-    source: 'user-agents', provider: 'filesystem-scan', modelInvocable: i !== 3, whenToUse: '用户提到对应业务时', path: 'C:/Users/LENOVO/.agents/skills/x/SKILL.md',
+    source: 'user-agents', provider: 'filesystem-scan', modelInvocable: i !== 3, whenToUse: '用户提到对应业务时', path: 'C:/Users/YOUR_USERNAME/.agents/skills/x/SKILL.md',
   })) },
   machine: {
     revision: 3,
@@ -220,7 +220,7 @@ const previewData = {
       { id: 'sentry-mcp', name: 'Sentry MCP', kind: 'mcp-stdio', trust: '官方', envKeys: ['SENTRY_ACCESS_TOKEN'], consoleUrl: 'https://sentry.io/settings/account/api/auth-tokens/', authUrl: 'https://docs.sentry.io/product/sentry-mcp/' },
       { id: 'aliyun-ops-mcp', name: '阿里云 CloudOps MCP', kind: 'guide', trust: '官方', envKeys: ['ALIYUN_ACCESS_KEY_ID', 'ALIYUN_ACCESS_KEY_SECRET'], consoleUrl: 'https://ram.console.aliyun.com/manage/ak', authUrl: 'https://github.com/aliyun/alibaba-cloud-ops-mcp-server' },
       { id: 'baidu-netdisk-mcp', name: '百度网盘 MCP（netdisk-mcp-server）', kind: 'mcp-stdio', trust: '社区', envKeys: ['BAIDU_NETDISK_ACCESS_TOKEN'], consoleUrl: 'https://pan.baidu.com/union/', authUrl: 'https://pan.baidu.com/union/doc/', installHint: 'pip install netdisk-mcp-server', note: '仅上传，0.1.0。' },
-      { id: 'flowerclaw-mcp', name: 'Flowerclaw MCP（自建供应链）', kind: 'mcp-stdio', trust: '自建', envKeys: ['FLOWERCLAW_MCP_KEY', 'FLOWERCLAW_USERNAME', 'FLOWERCLAW_PASSWORD'], consoleUrl: 'https://flowerclaw.meetfunbp.com', authUrl: 'https://flowerclaw.meetfunbp.com', installHint: 'Hub 自带 stdio→HTTP 代理' },
+      { id: 'flowerclaw-mcp', name: 'Flowerclaw MCP（自建供应链）', kind: 'mcp-stdio', trust: '自建', envKeys: ['FLOWERCLAW_MCP_KEY', 'FLOWERCLAW_USERNAME', 'FLOWERCLAW_PASSWORD'], consoleUrl: 'https://flowerclaw.example.com', authUrl: 'https://flowerclaw.example.com', installHint: 'Hub 自带 stdio→HTTP 代理' },
       { id: 'wecom-mcp', name: '企业微信 MCP', kind: 'mcp-stdio', trust: '社区', envKeys: ['WECOM_CORP_ID', 'WECOM_AGENT_ID', 'WECOM_SECRET'], consoleUrl: 'https://work.weixin.qq.com/wework_admin/frame', authUrl: 'https://github.com/code-tinker/wecom-mcp', note: '企微一键创建机器人只对服务商/云厂商开放，本地工具没有同等接口。' },
     ],
   },
@@ -368,13 +368,13 @@ previewData.deps = {
   admin: false,
   counts: { ok: 5, absent: 3, outdated: 1, managed: 1, unknown: 0 },
   items: [
-    { id: 'node', name: 'Node.js', name_zh: 'Node.js 运行时', bin: 'node', category: 'runtime', required: '20.0.0', version: '24.21.0', path: 'C:\\Users\\LENOVO\\opt\\node-v24.21.0\\node.exe', status: 'ok', managed: false, docs: 'https://nodejs.org', install: 'winget install --id OpenJS.NodeJS.LTS -e', error: '' },
-    { id: 'dsh-node', name: 'DSH Node', name_zh: 'DSH 自带 Node', bin: 'node', category: 'runtime', required: '20.0.0', version: '24.21.0', path: 'C:\\Users\\LENOVO\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\node\\bin\\node.exe', status: 'managed', managed: true, docs: 'https://nodejs.org', install: 'winget install --id OpenJS.NodeJS.LTS -e', error: '' },
-    { id: 'pnpm', name: 'pnpm', name_zh: 'pnpm 包管理器', bin: 'pnpm', category: 'package', required: '8.0.0', version: '7.0.0', path: 'C:\\Users\\LENOVO\\opt\\node-v24.21.0\\pnpm.cmd', status: 'outdated', managed: false, docs: 'https://pnpm.io', install: 'npm install -g pnpm', error: '' },
-    { id: 'python', name: 'Python', name_zh: 'Python 运行时', bin: 'python', category: 'runtime', required: '3.10.0', version: '3.12.10', path: 'C:\\Users\\LENOVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe', status: 'ok', managed: false, docs: 'https://www.python.org', install: 'winget install --id Python.Python.3.12 -e', error: '' },
-    { id: 'pip', name: 'pip', name_zh: 'Python 包管理器', bin: 'pip', category: 'package', required: '23.0.0', version: '25.0.1', path: 'C:\\Users\\LENOVO\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\pip.exe', status: 'ok', managed: false, docs: 'https://pip.pypa.io', install: 'python -m ensurepip --upgrade', error: '' },
+    { id: 'node', name: 'Node.js', name_zh: 'Node.js 运行时', bin: 'node', category: 'runtime', required: '20.0.0', version: '24.21.0', path: 'C:\\Users\\YOUR_USERNAME\\opt\\node-v24.21.0\\node.exe', status: 'ok', managed: false, docs: 'https://nodejs.org', install: 'winget install --id OpenJS.NodeJS.LTS -e', error: '' },
+    { id: 'dsh-node', name: 'DSH Node', name_zh: 'DSH 自带 Node', bin: 'node', category: 'runtime', required: '20.0.0', version: '24.21.0', path: 'C:\\Users\\YOUR_USERNAME\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\node\\bin\\node.exe', status: 'managed', managed: true, docs: 'https://nodejs.org', install: 'winget install --id OpenJS.NodeJS.LTS -e', error: '' },
+    { id: 'pnpm', name: 'pnpm', name_zh: 'pnpm 包管理器', bin: 'pnpm', category: 'package', required: '8.0.0', version: '7.0.0', path: 'C:\\Users\\YOUR_USERNAME\\opt\\node-v24.21.0\\pnpm.cmd', status: 'outdated', managed: false, docs: 'https://pnpm.io', install: 'npm install -g pnpm', error: '' },
+    { id: 'python', name: 'Python', name_zh: 'Python 运行时', bin: 'python', category: 'runtime', required: '3.10.0', version: '3.12.10', path: 'C:\\Users\\YOUR_USERNAME\\AppData\\Local\\Programs\\Python\\Python312\\python.exe', status: 'ok', managed: false, docs: 'https://www.python.org', install: 'winget install --id Python.Python.3.12 -e', error: '' },
+    { id: 'pip', name: 'pip', name_zh: 'Python 包管理器', bin: 'pip', category: 'package', required: '23.0.0', version: '25.0.1', path: 'C:\\Users\\YOUR_USERNAME\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\pip.exe', status: 'ok', managed: false, docs: 'https://pip.pypa.io', install: 'python -m ensurepip --upgrade', error: '' },
     { id: 'git', name: 'Git', name_zh: '版本控制', bin: 'git', category: 'vcs', required: '2.30.0', version: '2.56.0', path: 'C:\\Program Files\\Git\\cmd\\git.exe', status: 'ok', managed: false, docs: 'https://git-scm.com', install: 'winget install --id Git.Git -e', error: '' },
-    { id: 'winget', name: 'winget', name_zh: 'Windows 包管理器', bin: 'winget', category: 'package', required: '1.6.0', version: '1.29.380', path: 'C:\\Users\\LENOVO\\AppData\\Local\\Microsoft\\WindowsApps\\winget.exe', status: 'ok', managed: false, docs: 'https://learn.microsoft.com/windows/package-manager/', install: '', error: '' },
+    { id: 'winget', name: 'winget', name_zh: 'Windows 包管理器', bin: 'winget', category: 'package', required: '1.6.0', version: '1.29.380', path: 'C:\\Users\\YOUR_USERNAME\\AppData\\Local\\Microsoft\\WindowsApps\\winget.exe', status: 'ok', managed: false, docs: 'https://learn.microsoft.com/windows/package-manager/', install: '', error: '' },
     { id: 'docker', name: 'Docker', name_zh: '容器运行时', bin: 'docker', category: 'container', required: '24.0.0', version: '', path: '', status: 'absent', managed: false, docs: 'https://docs.docker.com', install: 'winget install --id Docker.DockerDesktop -e', error: '未安装' },
     { id: 'uv', name: 'uv', name_zh: 'Python 极速包管理器', bin: 'uv', category: 'package', required: '0.4.0', version: '', path: '', status: 'absent', managed: false, docs: 'https://docs.astral.sh/uv/', install: 'winget install --id astral-sh.uv -e', error: '未安装' },
     { id: 'rg', name: 'ripgrep', name_zh: 'ripgrep 搜索工具', bin: 'rg', category: 'tool', required: '13.0.0', version: '', path: '', status: 'absent', managed: false, docs: 'https://github.com/BurntSushi/ripgrep', install: 'winget install --id BurntSushi.ripgrep.MSVC -e', error: '未安装' },

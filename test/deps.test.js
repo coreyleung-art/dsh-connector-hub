@@ -17,9 +17,9 @@ test('版本比较：低于/等于/高于', () => {
 })
 
 test('受管路径：只有 .dsh/dsh-runtimes 命中', () => {
-  assert.equal(isManagedPath('C:\\Users\\LENOVO\\.dsh\\dsh-runtimes\\x\\node.exe'), true)
+  assert.equal(isManagedPath('C:\\Users\\YOUR_USERNAME\\.dsh\\dsh-runtimes\\x\\node.exe'), true)
   assert.equal(isManagedPath('/home/u/.dsh/dsh-runtimes/x/python'), true)
-  assert.equal(isManagedPath('C:\\Users\\LENOVO\\opt\\node\\node.exe'), false)
+  assert.equal(isManagedPath('C:\\Users\\YOUR_USERNAME\\opt\\node\\node.exe'), false)
 })
 
 test('目录：id 唯一、安装命令只来自白名单管理器', () => {
@@ -64,7 +64,7 @@ test('探测：缺失/受管/可用三种状态', async () => {
   clearDepsCache()
   const runner = async (command, args) => {
     if (command === 'where.exe') {
-      if (args[0] === 'python') return { ok: true, stdout: 'C:\\Users\\LENOVO\\.dsh\\dsh-runtimes\\python\\python.exe\n', stderr: '', error: '' }
+      if (args[0] === 'python') return { ok: true, stdout: 'C:\\Users\\YOUR_USERNAME\\.dsh\\dsh-runtimes\\python\\python.exe\n', stderr: '', error: '' }
       if (args[0] === 'net') return { ok: false, stdout: '', stderr: '', error: '' }
       return { ok: true, stdout: 'C:\\bin\\' + args[0] + '.exe\n', stderr: '', error: '' }
     }

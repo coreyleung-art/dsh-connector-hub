@@ -41,7 +41,7 @@ plugin_manager  action=install_bundle  target=<绝对路径>/connector-hub
 本仓库里的安装目标是：
 
 ```text
-C:\Users\LENOVO\Documents\deepseek-harness\default-workspace\connector-hub
+C:\Users\YOUR_USERNAME\Documents\deepseek-harness\default-workspace\connector-hub
 ```
 
 ## 界面入口（Web 控制面板）
@@ -185,7 +185,7 @@ node bin/connector-hub-mcp.js
 本机 PATH 里没有 `node`，请用绝对路径的可执行文件（下文的 `NODE` 均指它）：
 
 ```text
-C:\Users\LENOVO\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe
+C:\Users\YOUR_USERNAME\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe
 ```
 
 ```text
@@ -203,8 +203,8 @@ NODE bin/connector-hub-mcp.js --help        # 用法
 {
   "mcpServers": {
     "connector": {
-      "command": "C:\\Users\\LENOVO\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\node\\bin\\node.exe",
-      "args": ["C:\\Users\\LENOVO\\Documents\\deepseek-harness\\default-workspace\\connector-hub\\bin\\connector-hub-mcp.js"],
+      "command": "C:\\Users\\YOUR_USERNAME\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "args": ["C:\\Users\\YOUR_USERNAME\\Documents\\deepseek-harness\\default-workspace\\connector-hub\\bin\\connector-hub-mcp.js"],
       "env": {
         "GITHUB_TOKEN": "<你的 token，可选>"
       }
@@ -224,9 +224,9 @@ NODE bin/connector-hub-mcp.js --help        # 用法
       config:
         serverName: connector
         transport: stdio
-        command: 'C:/Users/LENOVO/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/node/bin/node.exe'
+        command: 'C:/Users/YOUR_USERNAME/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/node/bin/node.exe'
         args:
-          - 'C:/Users/LENOVO/Documents/deepseek-harness/default-workspace/connector-hub/bin/connector-hub-mcp.js'
+          - 'C:/Users/YOUR_USERNAME/Documents/deepseek-harness/default-workspace/connector-hub/bin/connector-hub-mcp.js'
 ```
 
 > 注意：**Host 插件版与 MCP 行二选一。** 已装本插件（`connector_*` 直接进工具列表）就不要再挂
@@ -407,7 +407,7 @@ NODE bin/connector-hub-mcp.js --help        # 用法
 ## 验证
 
 ```powershell
-$NODE = "C:\Users\LENOVO\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe"
+$NODE = "C:\Users\YOUR_USERNAME\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe"
 cd connector-hub
 & $NODE --test --test-isolation=none test\config.test.js test\registry.test.js test\providers.test.js test\mcp.test.js test\credentials-route.test.js test\hub-collectors.test.js test\toolkit.test.js
 $env:DSH_RENDER_DEPS = "$PWD\tools\preview-deps"
