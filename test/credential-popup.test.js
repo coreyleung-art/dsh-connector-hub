@@ -32,7 +32,7 @@ test('Broker：cancel 拒绝，超时拒绝', async () => {
   broker.dispose()
 })
 
-test('GitHub：ephemeral 模式即使已有 token 也每次弹窗', async () => {
+test('GitHub：已有 token 时直接调用，不弹窗', async () => {
   const broker = createCredentialBroker({ timeoutMs: 5000 })
   const secrets = { GITHUB_TOKEN: 'saved-token' }
   let calls = 0
@@ -43,33 +43,50 @@ test('GitHub：ephemeral 模式即使已有 token 也每次弹窗', async () => 
       return { ok: true, token: ctx.secrets.GITHUB_TOKEN }
     },
   }
-  const pending = executeWithCredential(entry, secrets, broker, {})
-  await new Promise((resolve) => setTimeout(resolve, 20))
-  assert.equal(broker.list().length, 1, '每次调用都应请求弹窗')
-  broker.submit(broker.list()[0].id, { GITHUB_TOKEN: 'typed-token' })
-  const result = await pending
-  assert.equal(result.token, 'typed-token')
+  const result = await executeWithCredential(entry, secrets, broker, {})
+  assert.equal(broker.list().length, 0, '已有 token 不应弹窗')
+  assert.equal(result.token, 'saved-token')
   assert.equal(calls, 1)
-  assert.equal(secrets.GITHUB_TOKEN, 'saved-token', '调用后应恢复原值')
+  assert.equal(secrets.GITHUB_TOKEN, 'saved-token')
   broker.dispose()
 })
-test('GitHub：缺 token 触发请求，提交后继续调用', async () => {
+
+test('GitHub：缺 token 未配置错误不弹窗，返回可读失败', async () => {
   const broker = createCredentialBroker({ timeoutMs: 5000 })
   const secrets = {}
   const entry = {
     name: 'connector_github_whoami',
     async handler(_args, ctx) {
-      if (!ctx.secrets.GITHUB_TOKEN) throw new Error('未配置 GITHUB_TOKEN')
+      if (!ctx.secrets.GITHUB_TOKEN) throw new Error('未配置 GITHUB_TOKEN，匿名模式无法识别当前账号')
       return { ok: true, login: 'octocat' }
+    },
+  }
+  const result = await executeWithCredential(entry, secrets, broker, {})
+  assert.equal(broker.list().length, 0, '未配置错误不应触发弹窗')
+  assert.equal(result.ok, false)
+  assert.match(result.error, /未配置 GITHUB_TOKEN/)
+  broker.dispose()
+})
+
+test('GitHub：401 认证失败触发弹窗，提交后重试', async () => {
+  const broker = createCredentialBroker({ timeoutMs: 5000 })
+  const secrets = { GITHUB_TOKEN: 'expired-token' }
+  let calls = 0
+  const entry = {
+    name: 'connector_github_whoami',
+    async handler(_args, ctx) {
+      calls += 1
+      if (calls === 1) throw new Error('GitHub 查询当前用户失败（HTTP 401）')
+      return { ok: true, token: ctx.secrets.GITHUB_TOKEN }
     },
   }
   const pending = executeWithCredential(entry, secrets, broker, {})
   await new Promise((resolve) => setTimeout(resolve, 20))
-  const id = broker.list()[0].id
-  broker.submit(id, { GITHUB_TOKEN: 'token-2' })
+  assert.equal(broker.list().length, 1, '401 应触发弹窗')
+  broker.submit(broker.list()[0].id, { GITHUB_TOKEN: 'new-token' })
   const result = await pending
   assert.equal(result.ok, true)
-  assert.equal(result.login, 'octocat')
-  assert.equal(secrets.GITHUB_TOKEN, undefined, '调用结束后应清理临时 token')
+  assert.equal(result.token, 'new-token')
+  assert.equal(calls, 2)
   broker.dispose()
 })

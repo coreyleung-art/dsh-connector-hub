@@ -43,13 +43,22 @@ test('已安装：where 命中 + --version 输出被收录', async () => {
   assert.equal(runner.calls.length, 2, '探测不应执行额外命令')
 })
 
-test('未安装：where 失败即返回 installed:false，不会再跑版本', async () => {
-  const runner = fakeRunner([])
-  const entry = CLI_CATALOG.find((item) => item.id === 'wecom-cli')
-  const result = await probeCli(entry, runner)
-  assert.equal(result.installed, false)
-  assert.equal(result.version, '')
-  assert.equal(runner.calls.length, 1, '定位失败后不应继续执行')
+test('未安装：where 失败且 profile bins 无此 bin 即返回 installed:false，不会再跑版本', async () => {
+  const prevHome = process.env.DSH_HOME
+  const prevProfile = process.env.DSH_PROFILE_DIR
+  process.env.DSH_HOME = 'Z:\\__no_such_dsh__'
+  process.env.DSH_PROFILE_DIR = 'Z:\\__no_such_profile__'
+  try {
+    const runner = fakeRunner([])
+    const entry = CLI_CATALOG.find((item) => item.id === 'wecom-cli')
+    const result = await probeCli(entry, runner)
+    assert.equal(result.installed, false)
+    assert.equal(result.version, '')
+    assert.equal(runner.calls.length, 1, '定位失败后不应继续执行')
+  } finally {
+    if (prevHome === undefined) delete process.env.DSH_HOME; else process.env.DSH_HOME = prevHome
+    if (prevProfile === undefined) delete process.env.DSH_PROFILE_DIR; else process.env.DSH_PROFILE_DIR = prevProfile
+  }
 })
 
 test('找到了但 --version 失败：installed:true + 可读错误', async () => {
